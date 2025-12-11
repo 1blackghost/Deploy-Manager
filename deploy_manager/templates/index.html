@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deployment Manager - Softech Smart Solutions</title>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+      }
+      
+      .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+      }
+      
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+      
+      .header p {
+        font-size: 0.95em;
+        opacity: 0.9;
+      }
+      
+      .content {
+        padding: 40px;
+      }
+      
+      .flash {
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border-left: 4px solid;
+        font-weight: 500;
+        animation: slideIn 0.3s ease;
+      }
+      
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .success {
+        background: #d4edda;
+        color: #155724;
+        border-color: #28a745;
+      }
+      
+      .error {
+        background: #f8d7da;
+        color: #721c24;
+        border-color: #dc3545;
+      }
+      
+      .info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border-color: #17a2b8;
+      }
+      
+      .section {
+        margin-bottom: 40px;
+      }
+      
+      .section h2 {
+        color: #667eea;
+        font-size: 1.8em;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #667eea;
+      }
+      
+      .section p {
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+      }
+      
+      .form-group input[type="text"],
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 1em;
+        transition: all 0.3s ease;
+      }
+      
+      .form-group input[type="text"]:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+      
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      
+      .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      
+      button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+      
+      .btn-danger {
+        background: #dc3545;
+        color: white;
+      }
+      
+      .btn-danger:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+      }
+      
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+      
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 8px;
+        table-layout: auto;
+      }
+      
+      .table-wrapper {
+        overflow-x: auto;
+        border-radius: 8px;
+        margin-top: 20px;
+      }
+      
+      .table-wrapper table {
+        margin: 0;
+      }
+      
+      thead {
+        background: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+      }
+      
+      th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        color: #667eea;
+      }
+      
+      th:nth-child(2) {
+        min-width: 200px;
+      }
+      
+      th:nth-child(3) {
+        min-width: 150px;
+      }
+      
+      th:nth-child(7) {
+        min-width: 320px;
+      }
+      
+      td {
+        padding: 15px;
+        border-bottom: 1px solid #dee2e6;
+      }
+      
+      td:last-child {
+        min-width: 350px;
+      }
+      
+      tbody tr:hover {
+        background: #f8f9fa;
+        transition: background 0.2s ease;
+      }
+      
+      .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.85em;
+        text-transform: uppercase;
+      }
+      
+      .status-ready {
+        background: #d4edda;
+        color: #2e7d32;
+      }
+      
+      .status-cloning {
+        background: #fff3cd;
+        color: #856404;
+      }
+      
+      .status-deploying {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+      
+      .status-failed {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      
+      .status-clone_failed {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      
+      .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 300px;
+      }
+      
+      .action-btn {
+        padding: 9px 14px;
+        font-size: 0.85em;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+      }
+      
+      .action-deploy {
+        background: #28a745;
+        color: white;
+      }
+      
+      .action-deploy:hover {
+        background: #218838;
+      }
+      
+      .action-logs {
+        background: #17a2b8;
+        color: white;
+      }
+      
+      .action-logs:hover {
+        background: #138496;
+      }
+      
+      .action-fetch {
+        background: #ffc107;
+        color: #212529;
+      }
+
+      .action-fetch:hover {
+        background: #e0a800;
+      }
+      
+      .action-delete {
+        background: #dc3545;
+        color: white;
+      }
+      
+      .action-delete:hover {
+        background: #c82333;
+      }
+      
+      #log-stream {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        border: 1px solid #3e3e42;
+        padding: 15px;
+        max-height: 400px;
+        overflow-y: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+        border-radius: 6px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+      
+      #log-stream div {
+        padding: 4px 0;
+        border-bottom: 1px solid #3e3e42;
+      }
+      
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.2s ease;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .modal-content {
+        background: white;
+        margin: 10% auto;
+        padding: 30px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.3s ease;
+      }
+      
+      @keyframes slideUp {
+        from { transform: translateY(50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      
+      .modal-content h3 {
+        color: #dc3545;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+      
+      .modal-content p {
+        color: #555;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+      
+      .modal-content ul {
+        color: #555;
+        margin-left: 20px;
+        margin-bottom: 20px;
+      }
+      
+      .modal-content li {
+        margin-bottom: 5px;
+      }
+      
+      .modal-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+      
+      .modal-buttons button {
+        padding: 10px 20px;
+      }
+      
+      .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+      }
+      
+      .empty-state p {
+        font-size: 1.1em;
+      }
+      
+      form.inline {
+        display: inline;
+      }
+      
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 1.8em;
+        }
+        
+        .content {
+          padding: 20px;
+        }
+        
+        table {
+          font-size: 0.9em;
+        }
+        
+        th, td {
+          padding: 10px;
+        }
+        
+        td:last-child {
+          min-width: 280px;
+        }
+        
+        .actions {
+          flex-direction: column;
+          min-width: auto;
+        }
+        
+        .action-btn {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1> Deployment Manager</h1>
+        <p>Softech Smart Solutions - Repository & Container Management</p>
+      </div>
+      
+      <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="flash {{category}}">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div id="log-stream"></div>
+
+        <div class="section">
+          <h2>Add / Clone Repository</h2>
+          <p>Provide the Git URL and the target Docker container name. The directory name is derived automatically from the Git URL and the branch is always <strong>staging</strong>.</p>
+          <form method="post" action="{{ url_for('clone') }}">
+            <div class="form-group">
+              <label for="git_url">Git URL:</label>
+              <input type="text" id="git_url" name="git_url" placeholder="https://github.com/org/repo.git" required>
+            </div>
+            <div class="form-group">
+              <label for="container">Container Name:</label>
+              <input type="text" id="container" name="container" placeholder="e.g., smartcontent_be" required>
+            </div>
+            <div class="form-group">
+              <label for="env_content">.env Content (Optional)</label>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Paste your .env file content here (one per line: KEY=value)</p>
+              <textarea id="env_content" name="env_content" placeholder="API_KEY=xxxxx&#10;DATABASE_URL=postgresql://..."></textarea>
+            </div>
+            <input type="hidden" name="container_path" value="/app">
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Clone & Add (branch: staging)</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="section">
+          <h2>Configured Repositories</h2>
+          <div class="table-wrapper">
+            <table>
+            <thead>
+              <tr>
+                <th>Repository Name</th>
+                <th>Git URL</th>
+                <th>Local Path</th>
+                <th>Container</th>
+                <th>Branch</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in configs %}
+                <tr>
+                  <td><strong>{{ c.name }}</strong></td>
+                  <td><a href="{{ c.git_url }}" target="_blank" style="color: #667eea; text-decoration: none;">{{ c.git_url }}</a></td>
+                  <td><code style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px;">{{ c.path }}</code></td>
+                  <td><strong>{{ c.container }}</strong></td>
+                  <td>{{ c.branch }}</td>
+                  <td><span class="status status-{{ c.status }}" id="status-{{ c.name }}">{{ c.status }}</span></td>
+                  <td>
+                    <div class="actions">
+                      {% if c.status == 'ready' %}
+                        <form method="post" action="{{ url_for('deploy', name=c.name) }}" class="inline" id="deploy-form-{{ c.name }}">
+                          <button type="submit" class="action-btn action-deploy">Deploy</button>
+                        </form>
+                      {% else %}
+                        <span style="display:none" id="deploy-form-{{ c.name }}">
+                          <form method="post" action="{{ url_for('deploy', name=c.name) }}" class="inline">
+                            <button type="submit" class="action-btn action-deploy">Deploy</button>
+                          </form>
+                        </span>
+                      {% endif %}
+                      <form method="post" action="{{ url_for('fetch', name=c.name) }}" class="inline">
+                        <button type="submit" class="action-btn action-fetch">Fetch</button>
+                      </form>
+                      <a href="{{ url_for('logs', container=c.container) }}" target="_blank" class="action-btn action-logs">View Logs</a>
+                      <button type="button" class="action-btn action-delete" onclick="showDeleteModal('{{ c.name }}')">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="7">
+                    <div class="empty-state">
+                      <p>📭 No repositories configured yet. Add one above to get started!</p>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <h3>⚠️ Delete Repository Configuration</h3>
+        <p id="deleteMessage"></p>
+        <p style="font-size: 0.9em; color: #999;">This action will:</p>
+        <ul>
+          <li>Remove the database entry</li>
+          <li>Stop and remove the Docker container</li>
+          <li>Delete the repository folder</li>
+        </ul>
+        <div class="modal-buttons">
+          <button onclick="closeDeleteModal()" class="btn-secondary">Cancel</button>
+          <button onclick="confirmDelete()" class="btn-danger">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let deleteTarget = null;
+      
+      function showDeleteModal(repoName) {
+        deleteTarget = repoName;
+        const modal = document.getElementById('deleteModal');
+        const message = document.getElementById('deleteMessage');
+        message.textContent = `Are you sure you want to delete the configuration for "${repoName}"?`;
+        modal.style.display = 'block';
+      }
+      
+      function closeDeleteModal() {
+        document.getElementById('deleteModal').style.display = 'none';
+        deleteTarget = null;
+      }
+      
+      function confirmDelete() {
+        if (deleteTarget) {
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = `/delete/${deleteTarget}`;
+          document.body.appendChild(form);
+          form.submit();
+        }
+      }
+      
+      window.onclick = function(event) {
+        const modal = document.getElementById('deleteModal');
+        if (event.target == modal) {
+          closeDeleteModal();
+        }
+      }
+      
+      const socket = io();
+      
+      socket.on('status_update', (data) => {
+        console.log('Status update:', data);
+        const statusEl = document.getElementById('status-' + data.name);
+        if (statusEl) {
+          statusEl.textContent = data.status;
+          statusEl.className = 'status status-' + data.status;
+          const deployForm = document.getElementById('deploy-form-' + data.name);
+          if (deployForm) {
+            if (data.status === 'ready') {
+              deployForm.style.display = 'inline';
+            } else {
+              deployForm.style.display = 'none';
+            }
+          }
+        }
+      });
+      
+      socket.on('clone_log', (data) => {
+        console.log('Clone log:', data);
+        const logStream = document.getElementById('log-stream');
+        logStream.innerHTML += `<div>[${data.name}] ${data.log}</div>`;
+        logStream.scrollTop = logStream.scrollHeight;
+      });
+      
+      socket.on('deploy_log', (data) => {
+        console.log('Deploy log:', data);
+        const logStream = document.getElementById('log-stream');
+        logStream.innerHTML += `<div>[${data.name}] ${data.log}</div>`;
+        logStream.scrollTop = logStream.scrollHeight;
+      });
+      
+      socket.on('response', (data) => {
+        console.log('Connected to deploy manager');
+      });
+    </script>
+  </body>
+</html>

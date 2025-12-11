@@ -1,0 +1,36 @@
+[2025-12-11 03:56:37] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:03:05] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:11:31] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+time="2025-12-11T04:11:31Z" level=error msg="Can't add file /home/softechsmartsolutions/Desktop/SADAIMAAN-BE/alembic/versions/356439d2f9fd_chapters_table_added.py to tar: io: read/write on closed pipe"
+
+[2025-12-11 04:12:06] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:14:39] OK: Deployed successfully
+[2025-12-11 04:15:13] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:24:25] OK: Deployed successfully
+[2025-12-11 04:24:58] FAIL: docker cp failed: time="2025-12-11T04:24:58Z" level=error msg="Can't add file /home/softechsmartsolutions/Desktop/SADAIMAAN-BE/alembic/versions/3622a14268f9_chapters_table_added.py to tar: io: read/write on closed pipe"
+time="2025-12-11T04:24:58Z" level=error msg="Can't close tar writer: io: read/write on closed pipe"
+Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:29:20] FAIL: docker cp failed: Error response from daemon: No such container: sadaimaan_be
+
+[2025-12-11 04:30:17] OK: Deployed but restart failed: Failed to restart webhook.service: Method call timed out
+See system logs and 'systemctl status webhook.service' for details.
+
+[2025-12-11 04:36:02] OK: Deployed but restart failed: 
+[2025-12-11 04:36:45] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:38:52] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:44:35] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:46:06] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:46:44] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:48:04] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:48:42] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:49:30] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 04:54:42] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 05:02:32] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 05:24:25] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 05:32:41] OK: Deployed successfully (webhook.service restarted)
+[2025-12-11 06:04:29] OK: Deployed successfully (webhook.service restarted)

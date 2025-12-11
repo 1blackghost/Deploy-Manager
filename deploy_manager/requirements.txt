@@ -1,0 +1,4 @@
+Flask>=2.0
+flask-socketio>=5.0
+python-socketio>=5.0
+python-engineio>=4.0

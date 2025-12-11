@@ -1,0 +1,17 @@
+[2025-12-10 11:16:22] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:19:15] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:19:43] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:21:20] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:24:24] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:26:54] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-10 11:27:23] FAIL: docker cp failed: Error response from daemon: No such container: smartcontent_be
+
+[2025-12-11 04:31:41] OK: Deployed but restart failed: Failed to restart webhook.service: Connection timed out
+See system logs and 'systemctl status webhook.service' for details.
+
